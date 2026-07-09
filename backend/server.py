@@ -301,10 +301,14 @@ async def list_factors(user: dict = Depends(get_current_user)):
 
 @api.post("/emission-factors")
 async def create_factor(body: EmissionFactorIn, admin: dict = Depends(require_admin)):
+    from pymongo.errors import DuplicateKeyError
     doc = body.model_dump()
     doc["id"] = new_id()
     doc["created_at"] = now_utc().isoformat()
-    await db.emission_factors.insert_one(doc)
+    try:
+        await db.emission_factors.insert_one(doc)
+    except DuplicateKeyError:
+        raise HTTPException(status_code=409, detail="A factor with this scope and sub-type already exists")
     doc.pop("_id", None)
     return doc
 
