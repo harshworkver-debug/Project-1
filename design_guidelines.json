@@ -1,0 +1,104 @@
+{
+  "theme": "Dark mode strictly based on 'deep charcoal/graphite' instructions to reflect a premium B2B compliance tool.",
+  "typography": {
+    "headings": {
+      "family": "Cabinet Grotesk, sans-serif",
+      "weights": ["500", "700"],
+      "usage": "H1-H4, marketing headlines, dashboard section titles. Tracking-tight."
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Body text, tables, form inputs, tooltips."
+    },
+    "data": {
+      "family": "IBM Plex Sans, sans-serif",
+      "rules": "Must use 'tabular-nums' for all numbers to ensure precise vertical alignment of decimals. High contrast for values, lower contrast for labels."
+    }
+  },
+  "colors": {
+    "background": {
+      "default": "#0F0F11",
+      "card": "#161618",
+      "elevated": "#1C1C1F"
+    },
+    "text": {
+      "primary": "#F4F4F5",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "border": "#27272A",
+    "accent": {
+      "primary": "#4A7C59",
+      "hover": "#5C936D",
+      "muted": "rgba(74, 124, 89, 0.15)",
+      "usage": "Use extremely sparingly. Only for the single primary action on a screen, active states, and key positive metric trends. Never for decorative backgrounds."
+    },
+    "status": {
+      "error": "#991B1B",
+      "warning": "#B45309",
+      "info": "#1E3A8A"
+    }
+  },
+  "layouts": {
+    "landing_page": {
+      "style": "Bento Grid (Tetris) - Grid-cols-12, wide gaps (gap-8).",
+      "hero": "Asymmetrical. Interactive quick-estimate calculator acts as the Hero feature on the right, contrasting with bold typography on the left. Dark graphite abstract background."
+    },
+    "dashboard": {
+      "style": "Linear-app pattern. 240px-280px persistent sidebar. Top 100px dedicated to a metric strip (4 cards).",
+      "content": "CSS Grid (grid-cols-4), tight gaps (gap-4). High density, data-forward layout. Use a stratified top-down flow.",
+      "components": "Go cardless or use max 8px border-radius with 1px subtle borders (border-border/40) and flat backgrounds. No heavy shadows."
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": "Grid Borders for dashboard data tables (border-r border-b on cells). Solid flat backgrounds for widgets. Avoid glassmorphism to prevent visual refraction of critical data.",
+    "effects": "Subtle 1px inner stroke on elevated components (like popovers and modals) to separate from background.",
+    "hover_states": "Slight lift (-translate-y-px) and border color lightening. Rows in tables should have subtle background highlight on hover."
+  },
+  "components": {
+    "forms": "Shadcn UI heavily customized. Flat, rectangular, dense. Scope 1/2/3 inputs must instantly update an adjacent/sticky live calculation preview component.",
+    "charts": "Shadcn Chart (Recharts). Interactive, clickable, with custom tooltips showing detailed breakdowns. Use muted green for primary data lines, neutral greys for comparisons.",
+    "badges": "Proxy data badges for UK DEFRA-sourced factors must be desaturated (e.g., bg-zinc-800 text-zinc-300) with a subtle 1px border. No bright colors.",
+    "popovers": "Shadcn Popover for emission source methodology. Triggered via info icons next to line items. Must contain plain english and tabular source data.",
+    "data_entry": "Group by Scope. Use progressive disclosure: show top-level categories first, expand into specific line items (fuel, refrigerants) upon interaction."
+  },
+  "motion": {
+    "transitions": "Fast, purposeful. transition-colors duration-200. No bouncy animations.",
+    "onboarding": "Use react-joyride for the interactive walkthrough. Tooltips must point to single primary actions smoothly.",
+    "loading": "Skeleton placeholders with shimmer animation. Avoid spinners for data fetching."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "style": "Duotone or Regular weight. Strict rule: NO leaf icons. Use geometric/abstract representations for metrics and scopes (e.g., factory building, lightning bolt, truck)."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1638864616275-9f0b291a2eb6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMGRhcmslMjBncmFwaGl0ZXxlbnwwfHx8fDE3ODM1Njg2NTB8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract geometric dark graphite pattern.",
+      "category": "Landing page background / hero texture overlay. Use with bg-black/40 overlay."
+    },
+    {
+      "url": "https://images.pexels.com/photos/12381213/pexels-photo-12381213.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Dark industrial warehouse with structural beams.",
+      "category": "Methodology or About page hero image (use with heavy dark overlay bg-black/70 to ensure text legibility)."
+    }
+  ],
+  "accessibility": {
+    "contrast": "Ensure all text meets APCA / WCAG AA standards. Minimum 4.5:1 for normal text.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case, based on role (e.g., data-testid='scope1-fuel-input', data-testid='live-calculation-preview')."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Theme Strategy: Deep charcoal/graphite base with a single restrained muted green accent. No bright lime, no generic sustainability clichés.",
+    "Data Focus: Prioritize correctness and simplicity. Form over visual flourish.",
+    "Action Hierarchy: No screen ever shows more than one primary action. Use the accent color only for this prominent CTA.",
+    "Progressive Disclosure: Hide complex methodology behind interactive source popovers. Keep primary views clean.",
+    "Plain Language: No jargon in UI. Use plain English explanations for ESG concepts.",
+    "Typography Alignment: Tabular numbers (tabular-nums) MUST be used for ALL data displays, inputs, and charts to ensure precise decimal alignment.",
+    "Layout Alignment: Do not center align app containers; maintain left-alignment for data readability.",
+    "Transitions: Do not use universal transitions (transition: all). Target specific properties to avoid breaking transforms.",
+    "Onboarding: Implement 'react-joyride' for the interactive onboarding walkthrough.",
+    "Overlays: DO NOT use transparent backgrounds for dropdowns, headers, or any surface over content. Always use solid or heavily blurred backdrops.",
+    "Dependencies: Ensure you use .js extensions for components as specified. Install required dependencies: yarn add @phosphor-icons/react react-joyride recharts lucide-react"
+  ]
+}
