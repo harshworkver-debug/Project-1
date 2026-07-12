@@ -10,12 +10,12 @@ export default function Signup() {
   const nav = useNavigate();
   const { register } = useAuth();
   const [form, setForm] = useState({
-    full_name: "",
+    fullName: "",
     email: "",
     password: "",
-    company_name: "",
-    industry_type: "Manufacturing",
-    contact_person: "",
+    companyName: "",
+    industryType: "Manufacturing",
+    contactPerson: "",
   });
   const [err, setErr] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -62,7 +62,7 @@ export default function Signup() {
           <form onSubmit={submit} className="mt-8 space-y-4">
             <div>
               <Label className="text-xs text-muted-foreground">Full name</Label>
-              <Input required value={form.full_name} onChange={set("full_name")} className="mt-1.5 bg-background border-border" data-testid="signup-fullname-input" />
+              <Input required value={form.fullName} onChange={set("fullName")} className="mt-1.5 bg-background border-border" data-testid="signup-fullname-input" />
             </div>
             <div>
               <Label className="text-xs text-muted-foreground">Work email</Label>
@@ -75,16 +75,16 @@ export default function Signup() {
             </div>
             <div className="pt-2 border-t border-border">
               <Label className="text-xs text-muted-foreground">Company name</Label>
-              <Input required value={form.company_name} onChange={set("company_name")} className="mt-1.5 bg-background border-border" data-testid="signup-company-input" />
+              <Input required value={form.companyName} onChange={set("companyName")} className="mt-1.5 bg-background border-border" data-testid="signup-company-input" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs text-muted-foreground">Industry</Label>
-                <Input value={form.industry_type} onChange={set("industry_type")} className="mt-1.5 bg-background border-border" data-testid="signup-industry-input" />
+                <Input value={form.industryType} onChange={set("industryType")} className="mt-1.5 bg-background border-border" data-testid="signup-industry-input" />
               </div>
               <div>
                 <Label className="text-xs text-muted-foreground">Contact person</Label>
-                <Input value={form.contact_person} onChange={set("contact_person")} className="mt-1.5 bg-background border-border" data-testid="signup-contact-input" />
+                <Input value={form.contactPerson} onChange={set("contactPerson")} className="mt-1.5 bg-background border-border" data-testid="signup-contact-input" />
               </div>
             </div>
             {err && <div className="text-xs text-destructive" data-testid="signup-error">{err}</div>}

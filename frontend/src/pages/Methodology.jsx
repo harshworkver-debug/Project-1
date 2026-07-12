@@ -87,8 +87,8 @@ export default function Methodology() {
                         <td className="px-4 py-3 text-muted-foreground text-xs">{SCOPE_LABEL[f.scope]}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-1.5">
-                            {f.sub_type}
-                            {f.is_proxy_data && (
+                            {f.subType}
+                            {f.isProxyData && (
                               <Badge variant="outline" className="text-[9px] border-zinc-700 bg-zinc-800 text-zinc-300">
                                 Proxy
                               </Badge>
@@ -96,10 +96,10 @@ export default function Methodology() {
                           </div>
                         </td>
                         <td className="px-4 py-3 text-right tabnum">
-                          {fmtNum(f.co2e_factor, 4)} <span className="text-muted-foreground text-xs">kg/{f.unit}</span>
+                          {fmtNum(f.co2eFactor, 4)} <span className="text-muted-foreground text-xs">kg/{f.unit}</span>
                         </td>
                         <td className="px-4 py-3 text-xs text-muted-foreground">
-                          {f.source} · {f.version_year}
+                          {f.source} · {f.versionYear}
                         </td>
                       </tr>
                     ))}

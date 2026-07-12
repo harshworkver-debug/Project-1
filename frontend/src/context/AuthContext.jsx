@@ -31,7 +31,7 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     try {
       const { data } = await api.post("/auth/login", { email, password });
-      tokenStore.set(data.access_token);
+      tokenStore.set(data.accessToken);
       setUser(data.user);
       return { ok: true, user: data.user };
     } catch (e) {
@@ -42,7 +42,7 @@ export function AuthProvider({ children }) {
   const register = async (payload) => {
     try {
       const { data } = await api.post("/auth/register", payload);
-      tokenStore.set(data.access_token);
+      tokenStore.set(data.accessToken);
       setUser(data.user);
       return { ok: true, user: data.user };
     } catch (e) {

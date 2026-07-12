@@ -96,9 +96,9 @@ export default function Admin() {
                       <td className="px-5 py-3 font-medium flex items-center gap-2">
                         <Building2 className="h-3.5 w-3.5 text-muted-foreground" /> {c.name}
                       </td>
-                      <td className="px-5 py-3 text-muted-foreground">{c.industry_type}</td>
-                      <td className="px-5 py-3 text-muted-foreground">{c.contact_email}</td>
-                      <td className="px-5 py-3 text-right tabnum font-medium">{fmtKg(c.total_co2e_kg)}</td>
+                      <td className="px-5 py-3 text-muted-foreground">{c.industryType}</td>
+                      <td className="px-5 py-3 text-muted-foreground">{c.contactEmail}</td>
+                      <td className="px-5 py-3 text-right tabnum font-medium">{fmtKg(c.totalCo2eKg)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -131,13 +131,13 @@ export default function Admin() {
                       <td className="px-5 py-3 text-muted-foreground text-xs">{SCOPE_LABEL[f.scope]}</td>
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-1.5">
-                          {f.sub_type}
-                          {f.is_proxy_data && <Badge variant="outline" className="text-[9px] border-zinc-700 bg-zinc-800 text-zinc-300">Proxy</Badge>}
+                          {f.subType}
+                          {f.isProxyData && <Badge variant="outline" className="text-[9px] border-zinc-700 bg-zinc-800 text-zinc-300">Proxy</Badge>}
                         </div>
                       </td>
                       <td className="px-5 py-3 text-muted-foreground">{f.unit}</td>
-                      <td className="px-5 py-3 text-right tabnum">{fmtNum(f.co2e_factor, 4)}</td>
-                      <td className="px-5 py-3 text-muted-foreground text-xs">{f.source} · {f.version_year}</td>
+                      <td className="px-5 py-3 text-right tabnum">{fmtNum(f.co2eFactor, 4)}</td>
+                      <td className="px-5 py-3 text-muted-foreground text-xs">{f.source} · {f.versionYear}</td>
                       <td className="px-5 py-3 text-right">
                         <FactorDialog factor={f} onSaved={refresh} />
                       </td>
@@ -174,10 +174,10 @@ export default function Admin() {
                   {unlinked.map((e) => (
                     <tr key={e.id} className="border-t border-border">
                       <td className="px-3 py-2">{SCOPE_LABEL[e.scope]}</td>
-                      <td className="px-3 py-2">{e.sub_type}</td>
+                      <td className="px-3 py-2">{e.subType}</td>
                       <td className="px-3 py-2 text-right tabnum">{fmtNum(e.quantity)} {e.unit}</td>
-                      <td className="px-3 py-2 text-muted-foreground">{e.company_id}</td>
-                      <td className="px-3 py-2 text-muted-foreground">{e.entry_date}</td>
+                      <td className="px-3 py-2 text-muted-foreground">{e.companyId}</td>
+                      <td className="px-3 py-2 text-muted-foreground">{e.entryDate}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -206,12 +206,12 @@ function FactorDialog({ factor, onSaved }) {
     factor || {
       scope: "scope_1",
       category: "",
-      sub_type: "",
+      subType: "",
       unit: "",
-      co2e_factor: 0,
+      co2eFactor: 0,
       source: "",
-      version_year: "",
-      is_proxy_data: false,
+      versionYear: "",
+      isProxyData: false,
     }
   );
   const [saving, setSaving] = useState(false);
@@ -220,7 +220,7 @@ function FactorDialog({ factor, onSaved }) {
   const save = async () => {
     setSaving(true);
     try {
-      const payload = { ...form, co2e_factor: Number(form.co2e_factor) };
+      const payload = { ...form, co2eFactor: Number(form.co2eFactor) };
       if (isEdit) await api.patch(`/emission-factors/${factor.id}`, payload);
       else await api.post("/emission-factors", payload);
       toast.success(isEdit ? "Factor updated" : "Factor created");
@@ -271,16 +271,16 @@ function FactorDialog({ factor, onSaved }) {
           </div>
           <div>
             <Label className="text-xs text-muted-foreground">Sub-type (unique)</Label>
-            <Input value={form.sub_type} onChange={set("sub_type")} className="mt-1 bg-background border-border" />
+            <Input value={form.subType} onChange={set("subType")} className="mt-1 bg-background border-border" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <Label className="text-xs text-muted-foreground">CO₂e factor</Label>
-              <Input type="number" step="any" value={form.co2e_factor} onChange={set("co2e_factor")} className="mt-1 bg-background border-border tabnum" />
+              <Input type="number" step="any" value={form.co2eFactor} onChange={set("co2eFactor")} className="mt-1 bg-background border-border tabnum" />
             </div>
             <div>
               <Label className="text-xs text-muted-foreground">Version / year</Label>
-              <Input value={form.version_year} onChange={set("version_year")} className="mt-1 bg-background border-border" />
+              <Input value={form.versionYear} onChange={set("versionYear")} className="mt-1 bg-background border-border" />
             </div>
           </div>
           <div>
@@ -288,7 +288,7 @@ function FactorDialog({ factor, onSaved }) {
             <Input value={form.source} onChange={set("source")} className="mt-1 bg-background border-border" />
           </div>
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={!!form.is_proxy_data} onChange={set("is_proxy_data")} />
+            <input type="checkbox" checked={!!form.isProxyData} onChange={set("isProxyData")} />
             Mark as international proxy data
           </label>
         </div>

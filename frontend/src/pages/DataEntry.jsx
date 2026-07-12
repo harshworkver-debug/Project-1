@@ -130,14 +130,14 @@ export default function DataEntry() {
 
         {scopes.map((s) => {
           const scopeFactors = factors.filter((f) => f.scope === s);
-          const common = scopeFactors.filter((f) => COMMON_SUBTYPES.has(f.sub_type));
-          const advanced = scopeFactors.filter((f) => !COMMON_SUBTYPES.has(f.sub_type));
+          const common = scopeFactors.filter((f) => COMMON_SUBTYPES.has(f.subType));
+          const advanced = scopeFactors.filter((f) => !COMMON_SUBTYPES.has(f.subType));
           return (
             <TabsContent key={s} value={s} className="mt-6">
               <div className="mb-6 text-sm text-muted-foreground max-w-2xl">{SCOPE_META[s].note}</div>
               <div className="space-y-4">
                 {common.map((f) => (
-                  <EntryRow key={f.id} factor={f} companyId={user?.company_id} />
+                  <EntryRow key={f.id} factor={f} companyId={user?.companyId} />
                 ))}
                 {advanced.length > 0 && (
                   <div>
@@ -153,7 +153,7 @@ export default function DataEntry() {
                     {showAdvanced[s] && (
                       <div className="mt-3 space-y-4">
                         {advanced.map((f) => (
-                          <EntryRow key={f.id} factor={f} companyId={user?.company_id} />
+                          <EntryRow key={f.id} factor={f} companyId={user?.companyId} />
                         ))}
                       </div>
                     )}
@@ -179,9 +179,9 @@ function EntryRow({ factor }) {
   const [saving, setSaving] = useState(false);
   const [flash, setFlash] = useState(false);
 
-  const enteredUnit = ENTRY_UNIT_OVERRIDE[factor.sub_type] || factor.unit;
-  const label = FIELD_LABEL[factor.sub_type] || factor.sub_type;
-  const hint = FIELD_HINT[factor.sub_type] || "";
+  const enteredUnit = ENTRY_UNIT_OVERRIDE[factor.subType] || factor.unit;
+  const label = FIELD_LABEL[factor.subType] || factor.subType;
+  const hint = FIELD_HINT[factor.subType] || "";
 
   // Live preview via API (debounced)
   useEffect(() => {
@@ -194,7 +194,7 @@ function EntryRow({ factor }) {
       try {
         const { data } = await api.post("/preview", {
           scope: factor.scope,
-          sub_type: factor.sub_type,
+          subType: factor.subType,
           quantity: Number(qty),
           unit: enteredUnit,
         });
@@ -202,7 +202,7 @@ function EntryRow({ factor }) {
           setPreview(null);
           setPreviewErr(data.error);
         } else {
-          setPreview(data.co2e_kg);
+          setPreview(data.co2eKg);
           setPreviewErr(null);
           setFlash(true);
           setTimeout(() => setFlash(false), 500);
@@ -212,7 +212,7 @@ function EntryRow({ factor }) {
       }
     }, 220);
     return () => clearTimeout(t);
-  }, [qty, factor.scope, factor.sub_type, enteredUnit]);
+  }, [qty, factor.scope, factor.subType, enteredUnit]);
 
   const save = async () => {
     if (!qty || Number(qty) <= 0) {
@@ -221,19 +221,19 @@ function EntryRow({ factor }) {
     }
     setSaving(true);
     try {
-      const entry_date = new Date(year, month - 1, 15).toISOString().slice(0, 10);
+      const entryDate = new Date(year, month - 1, 15).toISOString().slice(0, 10);
       const { data } = await api.post("/entries", {
         scope: factor.scope,
         category: factor.category,
-        sub_type: factor.sub_type,
+        subType: factor.subType,
         quantity: Number(qty),
         unit: enteredUnit,
-        entry_date,
-        reporting_month: Number(month),
-        reporting_year: Number(year),
+        entryDate,
+        reportingMonth: Number(month),
+        reportingYear: Number(year),
         notes,
       });
-      toast.success(`Saved — ${data.calculated ? fmtKg(data.calculated.co2e_kg) : "logged"}`);
+      toast.success(`Saved — ${data.calculated ? fmtKg(data.calculated.co2eKg) : "logged"}`);
       setQty("");
       setNotes("");
       setPreview(null);
@@ -251,7 +251,7 @@ function EntryRow({ factor }) {
     <Fuel className="h-4 w-4" />;
 
   return (
-    <Card className="border-border bg-card p-5" data-testid={`entry-row-${factor.sub_type}`}>
+    <Card className="border-border bg-card p-5" data-testid={`entry-row-${factor.subType}`}>
       <div className="flex items-start gap-4">
         <div className="h-9 w-9 rounded border border-border bg-background flex items-center justify-center text-muted-foreground shrink-0">
           {scopeIcon}
@@ -259,8 +259,8 @@ function EntryRow({ factor }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <div className="font-medium">{label}</div>
-            <SourcePopover factor={factor} testId={`source-${factor.sub_type}`} />
-            {factor.is_proxy_data && (
+            <SourcePopover factor={factor} testId={`source-${factor.subType}`} />
+            {factor.isProxyData && (
               <span className="text-[9px] uppercase tracking-wider border border-zinc-700 bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded">
                 Proxy data
               </span>
@@ -279,7 +279,7 @@ function EntryRow({ factor }) {
                 value={qty}
                 onChange={(e) => setQty(e.target.value)}
                 className="mt-1 tabnum bg-background border-border"
-                data-testid={`qty-input-${factor.sub_type}`}
+                data-testid={`qty-input-${factor.subType}`}
               />
             </div>
             <div className="md:col-span-2">
@@ -288,7 +288,7 @@ function EntryRow({ factor }) {
                 value={month}
                 onChange={(e) => setMonth(Number(e.target.value))}
                 className="mt-1 w-full h-9 rounded-md bg-background border border-border px-2 text-sm tabnum"
-                data-testid={`month-select-${factor.sub_type}`}
+                data-testid={`month-select-${factor.subType}`}
               >
                 {MONTHS.map((m, i) => (
                   <option key={m} value={i + 1}>{m}</option>
@@ -302,14 +302,14 @@ function EntryRow({ factor }) {
                 value={year}
                 onChange={(e) => setYear(Number(e.target.value))}
                 className="mt-1 tabnum bg-background border-border"
-                data-testid={`year-input-${factor.sub_type}`}
+                data-testid={`year-input-${factor.subType}`}
               />
             </div>
             <div className="md:col-span-3">
               <Label className="text-[10px] uppercase tracking-wider text-muted-foreground">Live estimate</Label>
               <div
                 className={`mt-1 h-9 rounded-md border border-border px-3 flex items-center tabnum text-sm ${flash ? "num-flash" : ""}`}
-                data-testid={`live-preview-${factor.sub_type}`}
+                data-testid={`live-preview-${factor.subType}`}
               >
                 {previewErr ? (
                   <span className="text-destructive text-xs">{previewErr}</span>
@@ -325,7 +325,7 @@ function EntryRow({ factor }) {
                 onClick={save}
                 disabled={saving || !qty}
                 className="w-full bg-primary hover:bg-primary/90"
-                data-testid={`save-entry-${factor.sub_type}`}
+                data-testid={`save-entry-${factor.subType}`}
               >
                 {saving ? "Saving…" : "Save entry"}
               </Button>
@@ -344,7 +344,7 @@ function EntryRow({ factor }) {
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Optional context, e.g. 'includes replacement chiller top-up'"
                 className="bg-background border-border text-sm"
-                data-testid={`notes-input-${factor.sub_type}`}
+                data-testid={`notes-input-${factor.subType}`}
               />
             </PopoverContent>
           </Popover>

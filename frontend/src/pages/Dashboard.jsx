@@ -51,10 +51,10 @@ export default function Dashboard() {
 
   const scopeBreakdown = useMemo(() => {
     if (!summary) return [];
-    return summary.by_scope.map((s) => ({
+    return summary.byScope.map((s) => ({
       scope: s.scope,
       label: SCOPE_LABEL[s.scope],
-      value: s.co2e_kg,
+      value: s.co2eKg,
       fill: SCOPE_COLOR[s.scope],
     }));
   }, [summary]);
@@ -110,7 +110,7 @@ export default function Dashboard() {
 
         {/* KPI strip */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <KpiCard label="Total emissions" value={fmtKg(summary?.total_co2e_kg)} sub={`${summary?.entry_count || 0} entries`} highlight />
+          <KpiCard label="Total emissions" value={fmtKg(summary?.totalCo2eKg)} sub={`${summary?.entryCount || 0} entries`} highlight />
           <KpiCard label="Scope 1" value={fmtKg(scopeBreakdown.find((s) => s.scope === "scope_1")?.value)} sub="Direct fuel & refrigerants" />
           <KpiCard label="Scope 2" value={fmtKg(scopeBreakdown.find((s) => s.scope === "scope_2")?.value)} sub="Grid electricity" />
           <KpiCard label="Scope 3" value={fmtKg(scopeBreakdown.find((s) => s.scope === "scope_3")?.value)} sub="Freight & travel (proxy)" />
@@ -140,7 +140,7 @@ export default function Dashboard() {
                       labelStyle={{ color: "#A1A1AA" }}
                       formatter={(v) => [fmtKg(v), "Emissions"]}
                     />
-                    <Line type="monotone" dataKey="co2e_kg" stroke="#4A7C59" strokeWidth={2} dot={{ r: 3, fill: "#4A7C59" }} activeDot={{ r: 5 }} />
+                    <Line type="monotone" dataKey="co2eKg" stroke="#4A7C59" strokeWidth={2} dot={{ r: 3, fill: "#4A7C59" }} activeDot={{ r: 5 }} />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
@@ -224,10 +224,10 @@ export default function Dashboard() {
                   </tr>
                 )}
                 {filteredEntries.map((e) => {
-                  const factor = e.calculated ? factorMap[e.calculated.factor_id_used] : null;
+                  const factor = e.calculated ? factorMap[e.calculated.factorIdUsed] : null;
                   return (
                     <tr key={e.id} className="border-t border-border row-hover" data-testid={`entry-row-${e.id}`}>
-                      <td className="px-5 py-3 tabnum text-muted-foreground">{e.entry_date}</td>
+                      <td className="px-5 py-3 tabnum text-muted-foreground">{e.entryDate}</td>
                       <td className="px-5 py-3">
                         <Badge
                           variant="outline"
@@ -239,9 +239,9 @@ export default function Dashboard() {
                       </td>
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-1.5">
-                          <span>{e.sub_type}</span>
+                          <span>{e.subType}</span>
                           {factor && <SourcePopover factor={factor} testId={`src-${e.id}`} />}
-                          {factor?.is_proxy_data && (
+                          {factor?.isProxyData && (
                             <span className="text-[9px] uppercase tracking-wider border border-zinc-700 bg-zinc-800 text-zinc-300 px-1 py-0.5 rounded">
                               Proxy
                             </span>
@@ -252,7 +252,7 @@ export default function Dashboard() {
                         {fmtNum(e.quantity)} {e.unit}
                       </td>
                       <td className="px-5 py-3 text-right tabnum font-medium">
-                        {e.calculated ? fmtKg(e.calculated.co2e_kg) : <span className="text-destructive text-xs">Unlinked</span>}
+                        {e.calculated ? fmtKg(e.calculated.co2eKg) : <span className="text-destructive text-xs">Unlinked</span>}
                       </td>
                       <td className="px-5 py-3">
                         {e.notes && (

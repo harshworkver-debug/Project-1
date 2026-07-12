@@ -152,8 +152,8 @@ function QuickEstimate() {
     setLoading(true);
     try {
       const { data } = await axios.post(`${API_BASE}/public/quick-estimate`, {
-        electricity_kwh: Number(kwh) || 0,
-        diesel_liters: Number(diesel) || 0,
+        electricityKwh: Number(kwh) || 0,
+        dieselLiters: Number(diesel) || 0,
       });
       setResult(data);
     } catch {
@@ -236,18 +236,18 @@ function QuickEstimate() {
         <div className="mt-6 pt-6 border-t border-border" data-testid="quick-estimate-result">
           <div className="flex items-baseline gap-2">
             <div className="tabnum font-display text-4xl font-semibold text-primary">
-              {fmtNum(result.total_tonnes, 3)}
+              {fmtNum(result.totalTonnes, 3)}
             </div>
             <div className="text-sm text-muted-foreground">tCO₂e / month</div>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3">
             <div className="border border-border rounded p-3">
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Electricity</div>
-              <div className="tabnum text-lg mt-1">{fmtKg(result.electricity_kg)}</div>
+              <div className="tabnum text-lg mt-1">{fmtKg(result.electricityKg)}</div>
             </div>
             <div className="border border-border rounded p-3">
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Diesel</div>
-              <div className="tabnum text-lg mt-1">{fmtKg(result.diesel_kg)}</div>
+              <div className="tabnum text-lg mt-1">{fmtKg(result.dieselKg)}</div>
             </div>
           </div>
           <Link to="/signup" className="block mt-5">

@@ -26,23 +26,23 @@ export default function SourcePopover({ factor, testId = "source-popover" }) {
         <div className="space-y-3">
           <div>
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Emission factor</div>
-            <div className="text-sm font-medium mt-0.5">{factor.sub_type}</div>
+            <div className="text-sm font-medium mt-0.5">{factor.subType}</div>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div>
               <div className="text-muted-foreground">Value</div>
-              <div className="tabnum mt-0.5">{factor.co2e_factor} kg / {factor.unit}</div>
+              <div className="tabnum mt-0.5">{factor.co2eFactor} kg / {factor.unit}</div>
             </div>
             <div>
               <div className="text-muted-foreground">Version</div>
-              <div className="mt-0.5">{factor.version_year}</div>
+              <div className="mt-0.5">{factor.versionYear}</div>
             </div>
           </div>
           <div className="text-xs">
             <div className="text-muted-foreground">Source</div>
             <div className="mt-0.5 leading-snug">{factor.source}</div>
           </div>
-          {factor.is_proxy_data && (
+          {factor.isProxyData && (
             <Badge variant="outline" className="text-[10px] font-normal border-zinc-700 bg-zinc-800 text-zinc-300">
               International proxy data
             </Badge>
