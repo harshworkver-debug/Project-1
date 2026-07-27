@@ -178,7 +178,7 @@ SEED_FACTORS = [
     ("scope_1", "Refrigerants (Fugitive)", "Refrigerant R-22", "kg", 1810.0, "IPCC AR5 (2013) GWP-100, GHG Protocol convention", "AR5", False),
     ("scope_1", "Refrigerants (Fugitive)", "Refrigerant R-134a", "kg", 1430.0, "IPCC AR5 (2013) GWP-100, GHG Protocol convention", "AR5", False),
     # Scope 2 — Electricity
-    ("scope_2", "Electricity", "Grid Electricity (Indian Grid - Weighted Average)", "MWh", 0.7117, "Central Electricity Authority (CEA) CO2 Baseline Database", "Version 21.0 (Nov 2025)", False),
+    ("scope_2", "Electricity", "Grid Electricity (Indian Grid - Weighted Average)", "KWh", 0.7117, "Central Electricity Authority (CEA) CO2 Baseline Database", "Version 21.0 (Nov 2025)", False),
     # Scope 3 — Freight & Travel (proxy)
     ("scope_3", "Freight", "Freight - Road (HGV, average laden)", "km", 1.103, "UK DEFRA 2025/2026 GHG Conversion Factors", "2025", True),
     ("scope_3", "Business Travel", "Business Travel - Rail", "passenger-km", 0.0355, "UK DEFRA 2025/2026 GHG Conversion Factors", "2025", True),
