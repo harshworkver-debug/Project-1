@@ -6,6 +6,7 @@ const controller = require('../controllers/company.controller');
 const router = express.Router();
 
 router.get('/', authenticate, requireAdmin, asyncHandler(controller.listCompanies));
+router.post('/', authenticate, requireAdmin, asyncHandler(controller.onboardCompany));
 router.get('/:id', authenticate, requireAdmin, asyncHandler(controller.getCompany));
 
 module.exports = router;

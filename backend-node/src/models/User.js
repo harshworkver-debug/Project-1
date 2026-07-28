@@ -11,6 +11,7 @@ const userSchema = new Schema(
     companyId: { type: Schema.Types.ObjectId, ref: 'Company', required: true },
     role: { type: String, enum: ['admin', 'client'], default: 'client' },
     onboarded: { type: Boolean, default: false },
+    mustChangePassword: { type: Boolean, default: false },
   },
   { timestamps: { createdAt: 'createdAt', updatedAt: false } }
 );

@@ -64,8 +64,20 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const changePassword = async (currentPassword, newPassword) => {
+    try {
+      await api.post("/auth/change-password", { currentPassword, newPassword });
+      setUser((u) => (u ? { ...u, mustChangePassword: false } : u));
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: formatApiError(e.response?.data?.detail) };
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, markOnboarded }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, markOnboarded, changePassword }}
+    >
       {children}
     </AuthContext.Provider>
   );

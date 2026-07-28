@@ -1,7 +1,7 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 
-export default function ProtectedRoute({ children, adminOnly = false }) {
+export default function ProtectedRoute({ children, adminOnly = false, allowMustChangePassword = false }) {
   const { user, loading } = useAuth();
   if (loading || user === null) {
     return (
@@ -12,5 +12,8 @@ export default function ProtectedRoute({ children, adminOnly = false }) {
   }
   if (!user) return <Navigate to="/login" replace />;
   if (adminOnly && user.role !== "admin") return <Navigate to="/dashboard" replace />;
+  if (!allowMustChangePassword && user.mustChangePassword) {
+    return <Navigate to="/change-password" replace />;
+  }
   return children;
 }

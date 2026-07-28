@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Loader2, Plus, Pencil, Building2 } from "lucide-react";
+import { Loader2, Plus, Pencil, Building2, Copy, Check } from "lucide-react";
 
 export default function Admin() {
   const [companies, setCompanies] = useState([]);
@@ -79,6 +79,9 @@ export default function Admin() {
 
         {/* Companies */}
         <TabsContent value="companies" className="mt-6">
+          <div className="mb-4 flex justify-end">
+            <OnboardCompanyDialog onSaved={refresh} />
+          </div>
           <Card className="bg-card border-border overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -297,6 +300,140 @@ function FactorDialog({ factor, onSaved }) {
             {saving ? "Saving…" : "Save factor"}
           </Button>
         </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+const EMPTY_ONBOARD_FORM = {
+  companyName: "",
+  industryType: "Manufacturing",
+  location: "",
+  contactPerson: "",
+  contactEmail: "",
+};
+
+function OnboardCompanyDialog({ onSaved }) {
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState(EMPTY_ONBOARD_FORM);
+  const [saving, setSaving] = useState(false);
+  const [result, setResult] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+
+  const save = async () => {
+    setSaving(true);
+    try {
+      const { data } = await api.post("/companies", form);
+      setResult(data);
+      onSaved();
+    } catch (e) {
+      toast.error(formatApiError(e.response?.data?.detail) || "Save failed");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const copyCreds = () => {
+    navigator.clipboard.writeText(
+      `Email: ${result.user.email}\nTemporary password: ${result.tempPassword}`
+    );
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  const close = () => {
+    setOpen(false);
+    setForm(EMPTY_ONBOARD_FORM);
+    setResult(null);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
+      <DialogTrigger asChild>
+        <Button className="bg-primary hover:bg-primary/90" data-testid="onboard-company-btn">
+          <Plus className="h-4 w-4 mr-1.5" /> Onboard company
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="bg-popover border-border sm:max-w-lg">
+        {result ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>Company onboarded</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3 mt-2 text-sm">
+              {result.emailSent ? (
+                <div className="text-primary">
+                  Welcome email sent to {result.user.email}.
+                </div>
+              ) : (
+                <div className="text-destructive">
+                  Email wasn't sent (SMTP not configured or delivery failed) — share these
+                  credentials with the contact manually.
+                </div>
+              )}
+              <div className="border border-border rounded p-3 bg-background font-mono text-xs space-y-1">
+                <div>Email: {result.user.email}</div>
+                <div>Temporary password: {result.tempPassword}</div>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={copyCreds}
+                className="border-border"
+                data-testid="copy-credentials-btn"
+              >
+                {copied ? <Check className="h-3.5 w-3.5 mr-1.5" /> : <Copy className="h-3.5 w-3.5 mr-1.5" />}
+                {copied ? "Copied" : "Copy credentials"}
+              </Button>
+            </div>
+            <DialogFooter>
+              <Button onClick={close} className="bg-primary hover:bg-primary/90" data-testid="onboard-done-btn">
+                Done
+              </Button>
+            </DialogFooter>
+          </>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle>Onboard a new company</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3 mt-2">
+              <div>
+                <Label className="text-xs text-muted-foreground">Company name</Label>
+                <Input value={form.companyName} onChange={set("companyName")} className="mt-1 bg-background border-border" data-testid="onboard-company-name-input" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label className="text-xs text-muted-foreground">Industry</Label>
+                  <Input value={form.industryType} onChange={set("industryType")} className="mt-1 bg-background border-border" />
+                </div>
+                <div>
+                  <Label className="text-xs text-muted-foreground">Location</Label>
+                  <Input value={form.location} onChange={set("location")} className="mt-1 bg-background border-border" />
+                </div>
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Contact person</Label>
+                <Input value={form.contactPerson} onChange={set("contactPerson")} className="mt-1 bg-background border-border" data-testid="onboard-contact-person-input" />
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Contact email (becomes their login)</Label>
+                <Input type="email" value={form.contactEmail} onChange={set("contactEmail")} className="mt-1 bg-background border-border" data-testid="onboard-contact-email-input" />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button
+                onClick={save}
+                disabled={saving || !form.companyName || !form.contactEmail}
+                className="bg-primary hover:bg-primary/90"
+                data-testid="onboard-save-btn"
+              >
+                {saving ? "Creating…" : "Create & send credentials"}
+              </Button>
+            </DialogFooter>
+          </>
+        )}
       </DialogContent>
     </Dialog>
   );

@@ -63,4 +63,22 @@ async function markOnboarded(req, res) {
   res.json({ ok: true });
 }
 
-module.exports = { register, login, me, markOnboarded };
+async function changePassword(req, res) {
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword) {
+    throw new ApiError(400, 'currentPassword and newPassword are required');
+  }
+  if (newPassword.length < 8) {
+    throw new ApiError(400, 'Password must be at least 8 characters');
+  }
+  if (!verifyPassword(currentPassword, req.user.passwordHash)) {
+    throw new ApiError(401, 'Current password is incorrect');
+  }
+
+  req.user.passwordHash = hashPassword(newPassword);
+  req.user.mustChangePassword = false;
+  await req.user.save();
+  res.json({ ok: true });
+}
+
+module.exports = { register, login, me, markOnboarded, changePassword };

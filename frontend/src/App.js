@@ -11,6 +11,7 @@ import Dashboard from "@/pages/Dashboard";
 import DataEntry from "@/pages/DataEntry";
 import Admin from "@/pages/Admin";
 import Methodology from "@/pages/Methodology";
+import ChangePassword from "@/pages/ChangePassword";
 
 function RoleRedirect() {
   const { user, loading } = useAuth();
@@ -50,6 +51,14 @@ function App() {
               element={
                 <ProtectedRoute adminOnly>
                   <Admin />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/change-password"
+              element={
+                <ProtectedRoute allowMustChangePassword>
+                  <ChangePassword />
                 </ProtectedRoute>
               }
             />
